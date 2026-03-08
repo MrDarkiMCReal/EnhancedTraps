@@ -4,6 +4,26 @@ general:
   blockedWorlds:
     - world
     - peaceWorld
+items:
+  boxtrap:
+    id: NETHER_STAR
+    CMD: -1 #Custom Model Data -1, что бы не использовать
+    displayname: "&#DDD2B6Боевая коробка"
+    lore:
+      - ''
+      - '&eСоздает куб для пвп  '
+      - '&eРазмер и эффекты зависят от скина  '
+      - '&eКупить скин /traps  '
+      - ''
+  domainExpansion:
+    id: DIAMOND_SWORD
+    CMD: 10000 #Custom Model Data -1, что бы не использовать
+    displayname: "&#DDD2B6Голова Вардена"
+    lore:
+      - ''
+      - '&eСоздает сферу &730х30'
+      - ''
+
 trapItem:
   id: NETHER_STAR
   CMD: -1 #Custom Model Data -1, что бы не использовать
@@ -17,16 +37,20 @@ skins:
     blackstoneTrap: # - это название скина для трапы. оно должно совпадать с тем, что в папке со схемами, только без ".schem"
       trapActiveTime: 15
       cooldown: 45
-      custom-effects: #То, что я заготовил тут является слишком имбой, если игрок ставит трапку на врага, то враг его не пробьет никак
-        #но есть и плюсы, игроки без топ-шмота смогут убить игрока в топ шмотках
+      custom-effects:
+        radius: 3
         owner:
           - strength:15:0 #сила на 15 секунд с уровнем 1 (0+1)
         enemy:
           - blindness:15:1 #Слепота на 15 секунд с уровнем 2(1+1)
           - weakness:15:0 #Слабость на 15 секунд с уровнем 1(0+1)
       sound:
-        spawn: 'BLOCK_PISTON_EXTEND'
-        end: 'BLOCK_PISTON_EXTEND'
+        radius: 6
+        spawn: 'BLOCK_PISTON_EXTEND:1:1'
+        end: 'BLOCK_PISTON_EXTEND:1:1'
+      particle:
+        spawn: blackstoneTrap
+        end: blackstoneTrap
       contents: #это то, из чего состоит трапка. у каждого скина должно быть это поле, хотябы с 1м блоком, но лучше со всеми, что бы исключить коллизию, если трапки поставлены командой /et try
         #Так же, если нужно что то добавить в черный список, можно добавить в любую графу contents. И тогда каждая трапка будет игнорировать этот блок
         - POLISHED_BLACKSTONE
