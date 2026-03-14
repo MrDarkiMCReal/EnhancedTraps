@@ -1,0 +1,144 @@
+general:
+  cooldown: 45 #стандартный кд всех трапок
+  blockedWorlds:
+    - spawn
+trapItem:
+  id: NETHER_STAR
+  CMD: -1 #Custom Model Data -1, что бы не использовать
+  displayname: "&#DDD2B6Боевая коробка"
+  lore:
+    - ''
+    - '&eСоздает куб &73х3'
+    - ''
+skins:
+  blockSkins:
+    defaulttrap:
+      trapActiveTime: 15
+      cooldown: 45
+      sound:
+        spawn: 'BLOCK_PISTON_EXTEND'
+        end: 'BLOCK_PISTON_EXTEND'
+      contents:
+        - CRACKED_STONE_BRICKS
+        - STONE_BRICKS
+        - COBBLESTONE
+        - COBBLESTONE_STAIRS
+        - GLOWSTONE
+        - STONE_BRICK_STAIRS
+        - STONE_BRICK_SLAB
+    sandtrap:
+      trapActiveTime: 15
+      cooldown: 45
+      sound:
+        spawn: 'BLOCK_PISTON_EXTEND'
+        end: 'BLOCK_PISTON_EXTEND'
+      contents:
+        - SMOOTH_SANDSTONE
+        - CHISELED_SANDSTONE
+        - SANDSTONE
+        - SANDSTONE_SLAB
+        - SMOOTH_SANDSTONE_STAIRS
+        - WHITE_STAINED_GLASS
+    icetrap:
+      trapActiveTime: 15
+      cooldown: 45
+      sound:
+        spawn: 'BLOCK_PISTON_EXTEND'
+        end: 'BLOCK_PISTON_EXTEND'
+      contents:
+        - ICE
+        - BLUE_ICE
+        - PACKED_ICE
+        - SNOW_BLOCK
+    lavatrap:
+      trapActiveTime: 15
+      cooldown: 45
+      sound:
+        spawn: 'BLOCK_PISTON_EXTEND'
+        end: 'BLOCK_PISTON_EXTEND'
+      contents:
+        - SHROOMLIGHT
+        - CRIMSON_STEM
+        - NETHER_BRICKS
+        - NETHER_BRICK_SLAB
+        - RED_STAINED_GLASS
+        - NETHER_BRICK_STAIRS
+        - GILDED_BLACKSTONE
+        - NETHER_WART_BLOCK
+    blackstonetrap:
+      trapActiveTime: 15
+      cooldown: 45
+      sound:
+        spawn: 'BLOCK_PISTON_EXTEND'
+        end: 'BLOCK_PISTON_EXTEND'
+      contents:
+        - POLISHED_BLACKSTONE
+        - POLISHED_BLACKSTONE_SLAB
+        - POLISHED_BLACKSTONE_STAIRS
+        - POLISHED_BLACKSTONE_BRICKS
+        - POLISHED_BLACKSTONE_BRICK_STAIRS
+        - CHISELED_POLISHED_BLACKSTONE
+        - WHITE_STAINED_GLASS
+  particleSkins:
+    #    defaulttrap:
+    #      particle_type: "SOUL_FIRE_FLAME"
+    #      amount: 150
+    #      speed: 0.02
+    #      offsetX: 2
+    #      offsetY: 2
+    #      offsetZ: 2
+    sandtrap:
+      particle_type: "GLOW"
+      amount: 150
+      speed: 0.02
+      offsetX: 2
+      offsetY: 2
+      offsetZ: 2
+    icetrap:
+      particle_type: "ITEM_SNOWBALL"
+      amount: 150
+      speed: 0.02
+      offsetX: 2
+      offsetY: 2
+      offsetZ: 2
+    lavatrap:
+      particle_type: "LAVA" #glow
+      amount: 150
+      speed: 0.02
+      offsetX: 4
+      offsetY: 4
+      offsetZ: 4
+    blackstonetrap: # может быть любое название, но если совпадает с названием в blockSkins то они будут работать вместе. (т.е один скин партикла привязан к определенной трапке)
+      particle_type: "SOUL_FIRE_FLAME"
+      amount: 150
+      speed: 0.02
+      offsetX: 2
+      offsetY: 2
+      offsetZ: 2
+    DonateParticleTrap:
+      particle_type: "VILLAGER_HAPPY"
+      amount: 200
+      speed: 0.2
+      offsetX: 3
+      offsetY: 3
+      offsetZ: 3
+messages:
+  no-trap-found:
+    enable: true
+    text: "%design_clr_main%  Не удалось%design_clr_primary% определить скин на трапку"
+  no-particle-found:
+    enable: true
+    text: "%design_clr_main%  Не удалось %design_clr_primary%определить партиклы"
+  cooldown:
+    enable: true
+    text: "%design_clr_primary%  Трапка перезаряжается. Еще: %design_clr_main%{time}"
+  cant-Use-Trap-Here:
+    enable: true
+    text: "%design_clr_main%  Нельзя %design_clr_primary%поставить трапку рядом с другой трапкой"
+  cant-Use-Trap-World:
+    enable: true
+    text:
+      - " "
+      - "%design_clr_primary%В этом мире можно ставить трапку"
+      - "%design_clr_main%только в определенных местах."
+      - " "
